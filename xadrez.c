@@ -1,50 +1,66 @@
 #include <stdio.h>
-int main () {
- int T = 1;
- int R = 1;      //B = bispo, T = torre, R = rainha, C = cavalo
- int C = 1;
- int B;
 
-printf ("Movimento do Bispo: \n");
-printf ("\n");
-
-for (B = 0; B < 5; B++) 
-{
-    printf ("Cima, direita\n");
+// Função recursiva para movimentar a Torre (horizontalmente para a direita)
+void moverTorre(int casas) {
+    if (casas == 0) return;
+    printf("Direita\n");
+    moverTorre(casas - 1);  // chamada recursiva
 }
-printf ("\n");
-printf ("Movimento da Rainha \n");
-printf ("\n");
- do
-{
-    printf ("Esquerda \n"); 
-    R++;
-} while (R <= 8);
 
-printf ("\n");
-printf ("Movimento da Torre \n");
-printf ("\n");
+// Função recursiva para movimentar a Rainha (para a esquerda)
+void moverRainha(int casas) {
+    if (casas == 0) return;
+    printf("Esquerda\n");
+    moverRainha(casas - 1);  // chamada recursiva
+}
 
-do
-{
-    printf ("Direita \n");
-    T++;
-} while (T <= 5);
+// Função recursiva com loops aninhados para o Bispo (diagonal cima-direita)
+void moverBispo(int vertical, int horizontal) {
+    if (vertical == 0) return;
 
-printf ("\n");
-printf ("Movimento do Cavalo \n");
-printf ("\n");
-
-while (C--)
-{
-    for (int i = 0; i < 2; i++)
-    {
-        printf ("Cima\n");
+    for (int h = 0; h < horizontal; h++) {
+        printf("Cima, Direita\n");
     }
-    printf ("Esquerda\n");
+
+    moverBispo(vertical - 1, horizontal);  // chamada recursiva com decremento vertical
 }
 
+// Movimento do Cavalo com loops complexos e controle com break/continue
+void moverCavalo(int movimentos) {
+    for (int i = 0; i < movimentos; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (j < 2) {
+                // duas vezes para cima
+                printf("Cima\n");
+                continue;
+            }
+            // última iteração: uma vez para a direita
+            printf("Direita\n");
+            break;
+        }
+    }
+}
 
+int main() {
+    // Número de casas/movimentos definidos diretamente no código
+    int casasTorre = 5;
+    int casasRainha = 8;
+    int movimentosBispoVertical = 3;
+    int movimentosBispoHorizontal = 2;
+    int movimentosCavalo = 2;
+
+    // Movimentos
+    printf("Movimento do Bispo:\n\n");
+    moverBispo(movimentosBispoVertical, movimentosBispoHorizontal);
+
+    printf("\nMovimento da Rainha:\n\n");
+    moverRainha(casasRainha);
+
+    printf("\nMovimento da Torre:\n\n");
+    moverTorre(casasTorre);
+
+    printf("\nMovimento do Cavalo:\n\n");
+    moverCavalo(movimentosCavalo);
 
     return 0;
 }
